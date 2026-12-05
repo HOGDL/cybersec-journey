@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "operator": "Hogdel",
+    "role": "SOC Analyst — Tier 1",
+    "lastUpdated": "2026-12-05T22:45:00Z"
+  },
+  "studyLogs": [
+    { "id": "log-01", "date": "2026-09-14", "summary": "Reviewed OSI layers 3-7 and TCP 3-way handshake flags in Wireshark", "intensity": 2, "durationMinutes": 60 },
+    { "id": "log-02", "date": "2026-09-18", "summary": "Completed DNS & HTTP packet dissection exercises", "intensity": 1, "durationMinutes": 40 },
+    { "id": "log-03", "date": "2026-09-22", "summary": "Studied MITRE ATT&CK Tactics & Techniques matrix mapping", "intensity": 2, "durationMinutes": 75 },
+    { "id": "log-04", "date": "2026-09-27", "summary": "Wrote notes on Windows Security Log IDs 4624, 4625, and 4688", "intensity": 3, "durationMinutes": 110 },
+    { "id": "log-05", "date": "2026-10-03", "summary": "Installed Sysmon with SwiftOnSecurity config in home lab VM", "intensity": 3, "durationMinutes": 120 },
+    { "id": "log-06", "date": "2026-10-08", "summary": "Completed TryHackMe Wireshark: The Basics room", "intensity": 2, "durationMinutes": 80 },
+    { "id": "log-07", "date": "2026-10-12", "summary": "Analyzed Cyber Kill Chain stages against real-world ransomware case study", "intensity": 1, "durationMinutes": 45 },
+    { "id": "log-08", "date": "2026-10-19", "summary": "Practiced Linux auth.log and journalctl grepping for SSH brute-force", "intensity": 2, "durationMinutes": 65 },
+    { "id": "log-09", "date": "2026-10-25", "summary": "Reviewed OWASP Top 10: SQLi, XSS, and Broken Access Control logs", "intensity": 2, "durationMinutes": 70 },
+    { "id": "log-10", "date": "2026-11-02", "summary": "Completed TryHackMe Splunk: Exploring SPL room", "intensity": 4, "durationMinutes": 150 },
+    { "id": "log-11", "date": "2026-11-06", "summary": "Practiced Splunk stats, eval, and rex extractions on IIS logs", "intensity": 2, "durationMinutes": 60 },
+    { "id": "log-12", "date": "2026-11-11", "summary": "Triaged 3 phishing alerts in LetsDefend SOC simulator", "intensity": 3, "durationMinutes": 95 },
+    { "id": "log-13", "date": "2026-11-15", "summary": "Studied Active Directory Kerberos tickets (TGT/TGS) and Pass-the-Hash indicators", "intensity": 2, "durationMinutes": 75 },
+    { "id": "log-14", "date": "2026-11-20", "summary": "Built Elastic/Kibana search filters for suspicious outbound Beaconing", "intensity": 3, "durationMinutes": 100 },
+    { "id": "log-15", "date": "2026-11-24", "summary": "Solved CyberDefenders DumpMe memory forensics challenge intro", "intensity": 3, "durationMinutes": 90 },
+    { "id": "log-16", "date": "2026-11-29", "summary": "Finished Zeek conn.log and dns.log anomaly detection walkthrough", "intensity": 2, "durationMinutes": 55 },
+    { "id": "log-17", "date": "2026-11-30", "summary": "Reviewed SPF, DKIM, and DMARC header validation for phishing triage", "intensity": 2, "durationMinutes": 60 },
+    { "id": "log-18", "date": "2026-12-01", "summary": "Completed BTLO Phishing Analysis challenge and documented IOCs", "intensity": 3, "durationMinutes": 95 },
+    { "id": "log-19", "date": "2026-12-02", "summary": "Wrote Sigma-style detection logic notes for encoded PowerShell execution", "intensity": 2, "durationMinutes": 70 },
+    { "id": "log-20", "date": "2026-12-03", "summary": "Deep-dive on Volatility 3 plugins: pslist, pstree, netscan, malfind", "intensity": 4, "durationMinutes": 135 },
+    { "id": "log-21", "date": "2026-12-04", "summary": "Triaged suspicious Certutil LOLBin download alert on LetsDefend", "intensity": 3, "durationMinutes": 85 },
+    { "id": "log-22", "date": "2026-12-05", "summary": "Completed Splunk Basics room & analyzed malicious email headers", "intensity": 3, "durationMinutes": 100 }
+  ],
+  "roadmap": [
+    {
+      "id": "track-networking",
+      "title": "Networking & Traffic Analysis",
+      "description": "Core protocols, packet capture dissection, and network security monitoring (NSM).",
+      "topics": [
+        {
+          "id": "topic-tcpip",
+          "title": "TCP/IP",
+          "status": "Completed",
+          "resourceUrl": "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/",
+          "notes": "Mastered IPv4 subnetting, TCP flags (SYN, ACK, FIN, RST, PSH), 3-way handshake, and identifying SYN floods or port scans."
+        },
+        {
+          "id": "topic-osi",
+          "title": "OSI Model",
+          "status": "Completed",
+          "resourceUrl": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/",
+          "notes": "Mapped attack types and defensive controls across Layers 1-7 (ARP spoofing at L2, IP/ICMP at L3, TCP/UDP at L4, HTTP/DNS at L7)."
+        },
+        {
+          "id": "topic-dns-http",
+          "title": "DNS/HTTP",
+          "status": "Completed",
+          "resourceUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "notes": "Analyzed DNS record types (A, AAAA, TXT, MX, CNAME), DNS tunneling indicators, HTTP methods, status codes, and User-Agent anomalies."
+        },
+        {
+          "id": "topic-wireshark",
+          "title": "Wireshark",
+          "status": "In Progress",
+          "resourceUrl": "https://www.wireshark.org/docs/",
+          "notes": "Using display filters (http.request, dns.qry.name, tcp.flags.syn==1), Follow TCP Stream, and exporting HTTP objects from PCAPs."
+        },
+        {
+          "id": "topic-zeek-suricata",
+          "title": "Zeek/Suricata",
+          "status": "Planned Next",
+          "resourceUrl": "https://docs.zeek.org/en/master/",
+          "notes": "Focus on correlating Zeek conn.log, dns.log, http.log, and files.log with Suricata IDS alert signatures."
+        }
+      ]
+    },
+    {
+      "id": "track-os-logs",
+      "title": "Operating Systems & Logs",
+      "description": "Endpoint telemetry, Windows & Linux auditing, and Active Directory security.",
+      "topics": [
+        {
+          "id": "topic-win-events",
+          "title": "Windows Event Logs",
+          "status": "Completed",
+          "resourceUrl": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations",
+          "notes": "Memorized core Security & System Event IDs: 4624, 4625, 4648, 4672, 4688, 4720, 7045, and Logon Types (2, 3, 10)."
+        },
+        {
+          "id": "topic-sysmon",
+          "title": "Sysmon",
+          "status": "In Progress",
+          "resourceUrl": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+          "notes": "Practicing process creation trees (Event ID 1), network connections (ID 3), file creation (ID 11), and registry persistence (ID 13)."
+        },
+        {
+          "id": "topic-ad-basics",
+          "title": "Active Directory Basics",
+          "status": "In Progress",
+          "resourceUrl": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview",
+          "notes": "Covering Domain Controllers, OUs, GPOs, Kerberos authentication flow, and detecting Kerberoasting / Golden Ticket anomalies."
+        },
+        {
+          "id": "topic-linux-cli-logs",
+          "title": "Linux CLI & Logs",
+          "status": "Completed",
+          "resourceUrl": "https://ubuntu.com/tutorials/command-line-for-beginners",
+          "notes": "Triage workflow using /var/log/auth.log, /var/log/syslog, journalctl, ss, lsof, ps aux, and grep/awk pipelines."
+        }
+      ]
+    },
+    {
+      "id": "track-sec-fundamentals",
+      "title": "Security Fundamentals & Threat Landscape",
+      "description": "Adversary tradecraft frameworks, attack methodologies, and common vulnerabilities.",
+      "topics": [
+        {
+          "id": "topic-mitre",
+          "title": "MITRE ATT&CK Framework",
+          "status": "Completed",
+          "resourceUrl": "https://attack.mitre.org/",
+          "notes": "Mapping observed alert behaviors to Tactics and Techniques (e.g., T1059 Command & Scripting Interpreter, T1566 Phishing)."
+        },
+        {
+          "id": "topic-kill-chain",
+          "title": "Cyber Kill Chain",
+          "status": "Completed",
+          "resourceUrl": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html",
+          "notes": "Understanding the 7 phases from Reconnaissance to Actions on Objectives to break attacks early during triage."
+        },
+        {
+          "id": "topic-malware-types",
+          "title": "Malware Types",
+          "status": "In Progress",
+          "resourceUrl": "https://malpedia.caad.fkie.fraunhofer.de/",
+          "notes": "Distinguishing droppers, loaders, RATs, info-stealers, ransomware, and fileless LOLBin execution patterns."
+        },
+        {
+          "id": "topic-owasp",
+          "title": "OWASP Top 10",
+          "status": "Planned Next",
+          "resourceUrl": "https://owasp.org/www-project-top-ten/",
+          "notes": "Recognizing web attack payloads in proxy/WAF logs: SQLi, XSS, SSRF, Path Traversal, and Command Injection."
+        }
+      ]
+    },
+    {
+      "id": "track-siem",
+      "title": "SIEM & Log Management",
+      "description": "Query languages, correlation rules, alert triage workflows, and false-positive tuning.",
+      "topics": [
+        {
+          "id": "topic-splunk",
+          "title": "Splunk SPL",
+          "status": "In Progress",
+          "resourceUrl": "https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/WhatsInThisManual",
+          "notes": "Building queries with stats, top, rare, eval, rex, transaction, and lookup tables for threat intel enrichment."
+        },
+        {
+          "id": "topic-elastic",
+          "title": "Elastic/ELK Stack",
+          "status": "Planned Next",
+          "resourceUrl": "https://www.elastic.co/guide/en/kibana/current/kuery-query.html",
+          "notes": "Learning KQL syntax, Kibana Discover timelines, and Elastic Security alert investigation views."
+        },
+        {
+          "id": "topic-detection-rules",
+          "title": "Detection Rules",
+          "status": "Not Started",
+          "resourceUrl": "https://sigmahq.io/",
+          "notes": "Plan to study Sigma rule structure (logsource, selection, condition, falsepositives) and convert rules to SPL/KQL."
+        },
+        {
+          "id": "topic-alert-triage",
+          "title": "Alert Triage",
+          "status": "In Progress",
+          "resourceUrl": "https://letsdefend.io/",
+          "notes": "Following structured L1 triage playbook: Verify -> Scope -> Enrich IOCs -> Determine True/False Positive -> Escalate/Contain."
+        }
+      ]
+    },
+    {
+      "id": "track-dfir",
+      "title": "Incident Response & Digital Forensics (DFIR)",
+      "description": "Phishing triage, host artifact analysis, memory forensics, and proactive threat hunting.",
+      "topics": [
+        {
+          "id": "topic-phishing",
+          "title": "Phishing Analysis",
+          "status": "Completed",
+          "resourceUrl": "https://mxtoolbox.com/EmailHeaders.aspx",
+          "notes": "Inspecting Received chains, SPF/DKIM/DMARC alignment, Return-Path mismatches, attachment hashes, and URL sandboxing."
+        },
+        {
+          "id": "topic-endpoint-forensics",
+          "title": "Endpoint Forensics",
+          "status": "In Progress",
+          "resourceUrl": "https://ericzimmerman.github.io/",
+          "notes": "Exploring Prefetch, Amcache, ShimCache, Scheduled Tasks, Run keys, and browser history artifacts."
+        },
+        {
+          "id": "topic-volatility",
+          "title": "Memory Analysis with Volatility",
+          "status": "Planned Next",
+          "resourceUrl": "https://volatility3.readthedocs.io/en/latest/",
+          "notes": "Practicing windows.pslist, windows.pstree, windows.netscan, windows.cmdline, and windows.malfind on memory dumps."
+        },
+        {
+          "id": "topic-threat-hunting",
+          "title": "Threat Hunting",
+          "status": "Not Started",
+          "resourceUrl": "https://www.threathunting.net/",
+          "notes": "Hypothesis-driven hunting using baseline anomalies, rare parent-child process pairs, and beaconing cadence."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-thm-splunk",
+      "name": "Splunk: Exploring SPL",
+      "platform": "TryHackMe",
+      "difficulty": "Easy",
+      "url": "https://tryhackme.com/room/splunkexploringspl",
+      "completionDate": "2026-11-02",
+      "notes": "Used index=main with stats count by src_ip and eval conditionals to hunt brute-force logins and suspicious PowerShell arguments."
+    },
+    {
+      "id": "lab-ld-certutil",
+      "name": "SOC165 - Possible SQL Injection / LOLBin Certutil",
+      "platform": "LetsDefend",
+      "difficulty": "Medium",
+      "url": "https://app.letsdefend.io/",
+      "completionDate": "2026-12-04",
+      "notes": "Confirmed True Positive: certutil.exe -urlcache -split -f pulled a staged payload from external C2 IP. Host quarantined and escalated to Tier 2."
+    },
+    {
+      "id": "lab-cd-dumpme",
+      "name": "DumpMe - Memory Forensics",
+      "platform": "CyberDefenders",
+      "difficulty": "Medium",
+      "url": "https://cyberdefenders.org/blueteam-ctf-challenges/dumpme/",
+      "completionDate": "2026-12-03",
+      "notes": "Identified injected shellcode inside explorer.exe via Volatility malfind and extracted C2 callback IP using netscan."
+    },
+    {
+      "id": "lab-btlo-phishing",
+      "name": "Phishing Analysis - Urgent Invoice",
+      "platform": "BTLO",
+      "difficulty": "Easy",
+      "url": "https://blueteamlabs.online/",
+      "completionDate": "2026-12-01",
+      "notes": "Parsed .eml headers, noticed SPF softfail and mismatched Reply-To domain, and extracted macro downloader URL from .xlsm attachment."
+    },
+    {
+      "id": "lab-thm-wireshark",
+      "name": "Wireshark: Traffic Analysis",
+      "platform": "TryHackMe",
+      "difficulty": "Easy",
+      "url": "https://tryhackme.com/room/wiresharktrafficanalysis",
+      "completionDate": "2026-10-08",
+      "notes": "Filtered Nmap SYN scans, Cleartext FTP credentials, and suspicious DNS TXT exfiltration queries."
+    }
+  ],
+  "playlists": [
+    {
+      "id": "pl-soc-t1",
+      "title": "SOC Analyst Tier 1 Practical Foundations",
+      "creator": "MyDFIR",
+      "type": "YouTube Playlist",
+      "url": "https://www.youtube.com/@MyDFIR",
+      "watched": 7,
+      "total": 12,
+      "status": "Watching",
+      "notes": "Hands-on SIEM building, Sysmon telemetry walkthroughs, and real alert triage methodology."
+    },
+    {
+      "id": "pl-splunk-boss",
+      "title": "Splunk Fundamentals & Boss of the SOC (BOTS)",
+      "creator": "Splunk Education",
+      "type": "Course",
+      "url": "https://www.splunk.com/en_us/training.html",
+      "watched": 4,
+      "total": 10,
+      "status": "Watching",
+      "notes": "Covering field extraction, lookups, subsearches, and threat hunting with BOTS datasets."
+    },
+    {
+      "id": "pl-malware-traffic",
+      "title": "Packet Analysis & Malware Traffic Walkthroughs",
+      "creator": "Chris Greer / Malware-Traffic-Analysis",
+      "type": "YouTube Playlist",
+      "url": "https://www.malware-traffic-analysis.net/",
+      "watched": 8,
+      "total": 8,
+      "status": "Completed",
+      "notes": "Completed PCAP triage drills for Trickbot, Qakbot, and Cobalt Strike HTTP beacons."
+    },
+    {
+      "id": "pl-mitre-defender",
+      "title": "MITRE ATT&CK Defender (MAD) Primer",
+      "creator": "MITRE Engenuity",
+      "type": "Documentation",
+      "url": "https://attack.mitre.org/resources/",
+      "watched": 2,
+      "total": 6,
+      "status": "Queued",
+      "notes": "Focus on mapping Windows telemetry directly to ATT&CK sub-techniques."
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-win-events",
+      "title": "Critical Windows Security & Sysmon Event IDs",
+      "category": "Windows Events",
+      "pinned": true,
+      "updatedAt": "2026-12-05",
+      "content": "### Authentication & Privilege Events\n- **4624**: Successful logon (Check `LogonType`: `2`=Interactive, `3`=Network, `10`=RDP)\n- **4625**: Failed logon (Watch `SubStatus`: `0xC000006A`=Wrong password, `0xC0000064`=Unknown user)\n- **4648**: Logon using explicit credentials (`runas` / lateral movement)\n- **4672**: Special privileges assigned to new logon (Admin/SYSTEM)\n- **4720 / 4732**: User account created / Added to security-enabled local group\n\n### Process & Persistence\n- **4688**: Process creation (Enable command-line auditing!)\n- **7045** (System): New service installed (Common PsExec/Ransomware indicator)\n- **Sysmon ID 1**: Process Create (Includes `ParentImage`, `CommandLine`, `Hashes`)\n- **Sysmon ID 3**: Network Connection Initiated\n- **Sysmon ID 11**: FileCreate (Great for catching dropped payloads in `AppData` or `Temp`)"
+    },
+    {
+      "id": "note-spl-kql",
+      "title": "SOC Triage Queries: Splunk SPL & Elastic KQL",
+      "category": "SPL / KQL",
+      "pinned": true,
+      "updatedAt": "2026-12-04",
+      "content": "### Splunk SPL: Detect Brute Force Followed by Success\n```spl\nindex=wineventlog EventCode IN (4624, 4625)\n| stats count(eval(EventCode=4625)) as failed, count(eval(EventCode=4624)) as success by src_ip, TargetUserName\n| where failed > 10 AND success >= 1\n| sort - failed\n```\n\n### Splunk SPL: Encoded PowerShell Hunt\n```spl\nindex=sysmon EventCode=1 Image=\"*\\\\powershell.exe\" CommandLine IN (\"*-enc*\", \"*-EncodedCommand*\", \"*-nop*\", \"*-w hidden*\")\n| table _time, host, User, ParentImage, CommandLine\n```\n\n### Elastic KQL: Suspicious LOLBin Network Activity\n```kql\nprocess.name : (\"certutil.exe\" or \"mshta.exe\" or \"regsvr32.exe\" or \"rundll32.exe\") and event.category : \"network\"\n```"
+    },
+    {
+      "id": "note-linux-ir",
+      "title": "Linux Incident Response & Log Triage Commands",
+      "category": "Linux CLI",
+      "pinned": false,
+      "updatedAt": "2026-11-29",
+      "content": "### Authentication & Users\n```bash\ngrep -i \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head -n 15\nlast -aiF | head -n 25\n```\n\n### Live Processes & Sockets\n```bash\nss -tulnp\nps auxf --sort=-%cpu | head -n 20\nlsof -i -P -n | grep ESTABLISHED\n```\n\n### Persistence Checks\n```bash\nls -la /etc/cron* /var/spool/cron/crontabs/\nsystemctl list-unit-files --state=enabled\n```"
+    },
+    {
+      "id": "note-research-next",
+      "title": "Things to Research Next (SOC Tier 1 Queue)",
+      "category": "Research Next",
+      "pinned": false,
+      "updatedAt": "2026-12-05",
+      "content": "- Investigate **Kerberoasting (T1558.003)** Event ID `4769` RC4 (`0x17`) encryption downgrade detection\n- Practice **Sigma -> Splunk** rule conversion using `sigma-cli`\n- Set up **Security Onion** or **Wazuh** mini-lab for alert correlation practice\n- Review common **Microsoft 365 Defender / Entra ID** risky sign-in indicators\n- Build a personal **Phishing Triage Checklist** template for faster L1 escalation notes"
+    }
+  ]
+}

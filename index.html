@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Learning Center | Operator: Hogdel</title>
+  <meta name="description" content="Personal SOC Analyst Tier 1 learning roadmap, lab investigation tracker, study heatmap, and cheatsheet vault for Operator Hogdel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header / Command Bar -->
+    <header class="site-header glass-card">
+      <div class="header-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Cybersecurity Learning Center</h1>
+            <span class="role-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              SOC Analyst — Tier 1
+            </span>
+          </div>
+          <div class="brand-meta">
+            <a href="https://github.com/HOGDL" target="_blank" rel="noopener noreferrer" class="operator-badge" title="View Hogdel on GitHub">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>Operator: <strong>Hogdel</strong></span>
+              <span class="handle-sub">@HOGDL</span>
+            </a>
+            <span id="sync-status-pill" class="sync-pill" title="Current data state">
+              <span class="sync-dot"></span>
+              <span id="sync-status-text">Loading data.json...</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-export-json" class="btn btn-ghost" title="Download backup as data.json">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export JSON</span>
+        </button>
+
+        <button type="button" id="btn-import-json" class="btn btn-ghost" title="Restore from a local JSON file">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import JSON</span>
+        </button>
+        <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+
+        <button type="button" id="btn-github-settings" class="btn btn-ghost" title="Configure GitHub Repository & Token">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>GitHub Sync Settings</span>
+        </button>
+
+        <button type="button" id="btn-sync-github" class="btn btn-sync">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span>Sync to GitHub</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Section 1: Hero Readiness & Streak Metrics -->
+    <section class="hero-metrics" aria-label="Readiness Metrics">
+      <!-- Featured Daily Study Streak Card -->
+      <article class="streak-card glass-card">
+        <div class="streak-glow" aria-hidden="true"></div>
+        <div class="streak-main">
+          <div class="flame-wrap" aria-hidden="true">
+            <svg class="flame-icon" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="flameGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="55%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <path d="M12 2c.5 3.2-1.5 5.2-3 7-1.4 1.7-2 3.1-2 4.8A5 5 0 0 0 12 19a5 5 0 0 0 5-5.2c0-2.6-1.4-4.7-2.8-6.4-.4 1.5-1.3 2.3-2.2 2.6.6-2.2.8-5.1 0-8z" fill="url(#flameGrad)" stroke="#c4b5fd" stroke-width="1.2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="streak-info">
+            <span class="metric-label">Daily Study Streak</span>
+            <div class="streak-value-row">
+              <span id="metric-streak" class="streak-number mono">0</span>
+              <span class="streak-unit">days</span>
+            </div>
+            <p id="streak-subtext" class="metric-sub">Log today's study to keep the streak alive</p>
+          </div>
+        </div>
+        <div class="streak-footer">
+          <span class="mono streak-best">Best: <strong id="metric-best-streak">0</strong> days</span>
+          <span id="streak-today-pill" class="today-pill pending">Today: Not logged</span>
+        </div>
+      </article>
+
+      <!-- 4 Key Metric Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="metric-label">Roadmap Completion</span>
+            <span class="kpi-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value mono" id="metric-roadmap-pct">0%</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="metric-roadmap-bar" style="width: 0%"></div>
+          </div>
+          <p class="metric-sub mono" id="metric-roadmap-sub">0 / 0 topics completed</p>
+        </article>
+
+        <article class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="metric-label">SOC Labs Solved</span>
+            <span class="kpi-icon indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value mono" id="metric-labs-count">0</div>
+          <p class="metric-sub mono" id="metric-labs-sub">THM · LetsDefend · CD · BTLO</p>
+        </article>
+
+        <article class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="metric-label">Active Playlists & Courses</span>
+            <span class="kpi-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value mono" id="metric-playlists-count">0</div>
+          <p class="metric-sub mono" id="metric-playlists-sub">0 / 0 modules watched</p>
+        </article>
+
+        <article class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="metric-label">Logged Study Days</span>
+            <span class="kpi-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value mono" id="metric-study-days">0</div>
+          <p class="metric-sub mono" id="metric-study-sub">0 total sessions logged</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: 365-Day GitHub-Style Commitment Heatmap -->
+    <section class="heatmap-section glass-card" aria-label="365-Day Commitment Heatmap">
+      <div class="section-header-row">
+        <div>
+          <div class="section-title-group">
+            <h2>365-Day Study Commitment</h2>
+            <span id="heatmap-total-badge" class="count-badge mono">0 sessions</span>
+          </div>
+          <p class="section-subtitle">Daily SOC training intensity across the past 365 days. Hover a square for details or click to inspect/log.</p>
+        </div>
+        <button type="button" id="btn-log-today" class="btn btn-primary-gradient">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>+ Log Today's Study</span>
+        </button>
+      </div>
+
+      <div class="heatmap-wrapper">
+        <div class="heatmap-months mono" id="heatmap-months" aria-hidden="true"></div>
+        <div class="heatmap-body">
+          <div class="heatmap-weekdays mono" aria-hidden="true">
+            <span></span>
+            <span>Mon</span>
+            <span></span>
+            <span>Wed</span>
+            <span></span>
+            <span>Fri</span>
+            <span></span>
+          </div>
+          <div class="heatmap-grid" id="heatmap-grid" role="grid" aria-label="365-day study activity heatmap"></div>
+        </div>
+      </div>
+
+      <div class="heatmap-footer">
+        <div class="recent-log-strip" id="recent-log-strip">
+          <span class="recent-label mono">Latest:</span>
+          <span id="latest-log-text" class="recent-text">No study sessions logged yet.</span>
+        </div>
+        <div class="heatmap-legend mono">
+          <span>Less</span>
+          <span class="heat-cell level-0" title="0 sessions"></span>
+          <span class="heat-cell level-1" title="Low intensity"></span>
+          <span class="heat-cell level-2" title="Moderate intensity"></span>
+          <span class="heat-cell level-3" title="High intensity"></span>
+          <span class="heat-cell level-4" title="Peak intensity"></span>
+          <span>More</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive SOC Roadmap & Resource Hub -->
+    <main class="hub-section glass-card">
+      <nav class="tabs-nav" role="tablist" aria-label="SOC Learning Hub Sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="roadmap">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>SOC Learning Roadmap</span>
+          <span class="tab-count mono" id="tab-count-roadmap">0</span>
+        </button>
+
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="labs">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>SOC Labs & Investigations</span>
+          <span class="tab-count mono" id="tab-count-labs">0</span>
+        </button>
+
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="playlists">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          <span>Playlists & Courses Vault</span>
+          <span class="tab-count mono" id="tab-count-playlists">0</span>
+        </button>
+
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="notes">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>SOC Cheatsheets & Notes</span>
+          <span class="tab-count mono" id="tab-count-notes">0</span>
+        </button>
+      </nav>
+
+      <!-- Tab 1: SOC Learning Roadmap -->
+      <section class="tab-panel active" id="panel-roadmap" role="tabpanel">
+        <div class="panel-toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="roadmap-search" placeholder="Search tracks, topics, or notes..." />
+            </div>
+            <select id="roadmap-status-filter" class="select-input" aria-label="Filter roadmap by status">
+              <option value="All">All Statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Planned Next">Planned Next</option>
+              <option value="Not Started">Not Started</option>
+            </select>
+            <button type="button" id="btn-toggle-tracks" class="btn btn-ghost btn-sm">Collapse All</button>
+          </div>
+          <button type="button" id="btn-add-topic" class="btn btn-primary-sm">+ Add Topic</button>
+        </div>
+
+        <div id="roadmap-container" class="roadmap-tracks"></div>
+      </section>
+
+      <!-- Tab 2: SOC Labs & Investigations Tracker -->
+      <section class="tab-panel" id="panel-labs" role="tabpanel" hidden>
+        <div class="panel-toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="labs-search" placeholder="Search rooms, IOCs, or write-ups..." />
+            </div>
+            <select id="labs-platform-filter" class="select-input" aria-label="Filter labs by platform">
+              <option value="All">All Platforms</option>
+              <option value="TryHackMe">TryHackMe</option>
+              <option value="LetsDefend">LetsDefend</option>
+              <option value="CyberDefenders">CyberDefenders</option>
+              <option value="BTLO">BTLO</option>
+            </select>
+            <select id="labs-difficulty-filter" class="select-input" aria-label="Filter labs by difficulty">
+              <option value="All">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <button type="button" id="btn-add-lab" class="btn btn-primary-sm">+ Add Lab / Room</button>
+        </div>
+
+        <div id="labs-container" class="cards-grid"></div>
+      </section>
+
+      <!-- Tab 3: YouTube Playlists & Courses Vault -->
+      <section class="tab-panel" id="panel-playlists" role="tabpanel" hidden>
+        <div class="panel-toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="playlists-search" placeholder="Search playlists, creators, or courses..." />
+            </div>
+            <select id="playlists-status-filter" class="select-input" aria-label="Filter playlists by status">
+              <option value="All">All Statuses</option>
+              <option value="Watching">Watching</option>
+              <option value="Completed">Completed</option>
+              <option value="Queued">Queued</option>
+              <option value="Reference">Reference</option>
+            </select>
+          </div>
+          <button type="button" id="btn-add-playlist" class="btn btn-primary-sm">+ Add Playlist / Course</button>
+        </div>
+
+        <div id="playlists-container" class="cards-grid"></div>
+      </section>
+
+      <!-- Tab 4: SOC Cheatsheets & Brain Dump Notes -->
+      <section class="tab-panel" id="panel-notes" role="tabpanel" hidden>
+        <div class="panel-toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="notes-search" placeholder="Search SPL, KQL, Event IDs, commands..." />
+            </div>
+            <select id="notes-category-filter" class="select-input" aria-label="Filter notes by category">
+              <option value="All">All Categories</option>
+              <option value="SPL / KQL">SPL / KQL</option>
+              <option value="Windows Events">Windows Events</option>
+              <option value="Linux CLI">Linux CLI</option>
+              <option value="Research Next">Research Next</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <button type="button" id="btn-add-note" class="btn btn-primary-sm">+ New Cheatsheet / Note</button>
+        </div>
+
+        <div id="notes-container" class="notes-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span class="mono">Cybersecurity Learning Center</span> · Operator:
+        <a href="https://github.com/HOGDL" target="_blank" rel="noopener noreferrer">Hogdel</a>
+        · Static portfolio powered by <code>data.json</code> &amp; GitHub REST API
+      </p>
+    </footer>
+  </div>
+
+  <!-- Heatmap Floating Tooltip -->
+  <div id="heatmap-tooltip" class="heatmap-tooltip" role="tooltip" hidden></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- MODAL: Log Study Activity -->
+  <div class="modal-backdrop" id="modal-study" hidden>
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-study-title">
+      <div class="modal-header">
+        <h3 id="modal-study-title">Log Study Session</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-study" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-study" class="modal-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="study-date">Date</label>
+            <input type="date" id="study-date" required />
+          </div>
+          <div class="form-group">
+            <label for="study-duration">Duration (mins)</label>
+            <input type="number" id="study-duration" min="5" max="1440" value="60" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="study-intensity">Session Intensity</label>
+          <select id="study-intensity" required>
+            <option value="1">Level 1 — Light Review (15–30m)</option>
+            <option value="2">Level 2 — Solid Practice (30–60m)</option>
+            <option value="3" selected>Level 3 — Deep Lab / Triage (1–2h)</option>
+            <option value="4">Level 4 — Intensive Marathon (2h+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="study-summary">What did you study or investigate?</label>
+          <textarea id="study-summary" rows="3" placeholder="e.g., Completed Splunk Basics room & analyzed phishing headers" required></textarea>
+        </div>
+        <div id="day-existing-logs" class="day-existing-logs" hidden></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-study">Cancel</button>
+          <button type="submit" class="btn btn-primary-gradient">Save Study Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Roadmap Topic -->
+  <div class="modal-backdrop" id="modal-topic" hidden>
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-topic-title">
+      <div class="modal-header">
+        <h3 id="modal-topic-title">Add Roadmap Topic</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-topic" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-topic" class="modal-form">
+        <input type="hidden" id="topic-id" />
+        <input type="hidden" id="topic-original-track-id" />
+        <div class="form-group">
+          <label for="topic-track">SOC Track</label>
+          <select id="topic-track" required></select>
+        </div>
+        <div class="form-group" id="new-track-group" hidden>
+          <label for="topic-new-track-title">New Track Title</label>
+          <input type="text" id="topic-new-track-title" placeholder="e.g., Cloud Security Monitoring" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="topic-title">Topic Title</label>
+            <input type="text" id="topic-title" placeholder="e.g., Zeek / Suricata" required />
+          </div>
+          <div class="form-group">
+            <label for="topic-status">Status</label>
+            <select id="topic-status" required>
+              <option value="Not Started">Not Started</option>
+              <option value="Planned Next">Planned Next</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="topic-url">Resource Link (optional)</label>
+          <input type="url" id="topic-url" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="topic-notes">Personal Notes</label>
+          <textarea id="topic-notes" rows="3" placeholder="Key takeaways, commands, or focus areas..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-topic">Cancel</button>
+          <button type="submit" class="btn btn-primary-gradient">Save Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit SOC Lab -->
+  <div class="modal-backdrop" id="modal-lab" hidden>
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-lab-title">
+      <div class="modal-header">
+        <h3 id="modal-lab-title">Add SOC Lab / Investigation</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-lab" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-lab" class="modal-form">
+        <input type="hidden" id="lab-id" />
+        <div class="form-group">
+          <label for="lab-name">Room / Challenge Name</label>
+          <input type="text" id="lab-name" placeholder="e.g., SOC165 - Suspicious Certutil Execution" required />
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="lab-platform">Platform</label>
+            <select id="lab-platform" required>
+              <option value="TryHackMe">TryHackMe</option>
+              <option value="LetsDefend">LetsDefend</option>
+              <option value="CyberDefenders">CyberDefenders</option>
+              <option value="BTLO">BTLO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lab-difficulty">Difficulty</label>
+            <select id="lab-difficulty" required>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lab-date">Completion Date</label>
+            <input type="date" id="lab-date" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lab-url">Direct URL</label>
+          <input type="url" id="lab-url" placeholder="https://tryhackme.com/room/..." />
+        </div>
+        <div class="form-group">
+          <label for="lab-notes">Investigation Notes / Write-up</label>
+          <textarea id="lab-notes" rows="4" placeholder="Summarize IOCs, attack vector, root cause, and triage verdict..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-lab">Cancel</button>
+          <button type="submit" class="btn btn-primary-gradient">Save Lab</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Playlist / Course -->
+  <div class="modal-backdrop" id="modal-playlist" hidden>
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-playlist-title">
+      <div class="modal-header">
+        <h3 id="modal-playlist-title">Add Playlist / Course</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-playlist" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-playlist" class="modal-form">
+        <input type="hidden" id="playlist-id" />
+        <div class="form-group">
+          <label for="playlist-title">Title</label>
+          <input type="text" id="playlist-title" placeholder="e.g., SOC Analyst Tier 1 Practical Path" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="playlist-creator">Creator / Platform</label>
+            <input type="text" id="playlist-creator" placeholder="e.g., MyDFIR / Splunk" required />
+          </div>
+          <div class="form-group">
+            <label for="playlist-type">Resource Type</label>
+            <select id="playlist-type" required>
+              <option value="YouTube Playlist">YouTube Playlist</option>
+              <option value="Course">Course</option>
+              <option value="Documentation">Documentation</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="playlist-watched">Watched / Done</label>
+            <input type="number" id="playlist-watched" min="0" value="0" required />
+          </div>
+          <div class="form-group">
+            <label for="playlist-total">Total Videos / Modules</label>
+            <input type="number" id="playlist-total" min="1" value="10" required />
+          </div>
+          <div class="form-group">
+            <label for="playlist-status">Status</label>
+            <select id="playlist-status" required>
+              <option value="Watching">Watching</option>
+              <option value="Completed">Completed</option>
+              <option value="Queued">Queued</option>
+              <option value="Reference">Reference</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="playlist-url">URL</label>
+          <input type="url" id="playlist-url" placeholder="https://www.youtube.com/playlist?list=..." />
+        </div>
+        <div class="form-group">
+          <label for="playlist-notes">Notes</label>
+          <textarea id="playlist-notes" rows="3" placeholder="Key takeaways or current module bookmark..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-playlist">Cancel</button>
+          <button type="submit" class="btn btn-primary-gradient">Save Resource</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Cheatsheet Note -->
+  <div class="modal-backdrop" id="modal-note" hidden>
+    <div class="modal-card modal-lg glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-note-title">
+      <div class="modal-header">
+        <h3 id="modal-note-title">New SOC Cheatsheet / Note</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-note" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-note" class="modal-form">
+        <input type="hidden" id="note-id" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="note-title">Note Title</label>
+            <input type="text" id="note-title" placeholder="e.g., Essential Windows Event IDs" required />
+          </div>
+          <div class="form-group">
+            <label for="note-category">Category</label>
+            <select id="note-category" required>
+              <option value="SPL / KQL">SPL / KQL</option>
+              <option value="Windows Events">Windows Events</option>
+              <option value="Linux CLI">Linux CLI</option>
+              <option value="Research Next">Research Next</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="editor-header">
+            <label for="note-content">Markdown Content</label>
+            <div class="editor-mode-tabs">
+              <button type="button" class="editor-tab active" data-editor-mode="write">Write</button>
+              <button type="button" class="editor-tab" data-editor-mode="preview">Preview</button>
+            </div>
+          </div>
+          <textarea id="note-content" rows="9" class="mono-textarea" placeholder="Supports ### headings, **bold**, `inline code`, ```spl code blocks```, and - bullet lists" required></textarea>
+          <div id="note-preview-box" class="markdown-body note-preview-box" hidden></div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="note-pinned" />
+          <span>Pin cheatsheet to top of vault</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-note">Cancel</button>
+          <button type="submit" class="btn btn-primary-gradient">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GitHub Sync Settings -->
+  <div class="modal-backdrop" id="modal-github" hidden>
+    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-github-title">
+      <div class="modal-header">
+        <h3 id="modal-github-title">GitHub Cloud Sync Settings</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-github" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="form-github" class="modal-form">
+        <div class="info-banner">
+          Credentials are stored <strong>strictly in your browser's localStorage</strong> and never written to <code>data.json</code>. Clicking <strong>Sync to GitHub</strong> commits directly via <code>PUT /repos/{owner}/{repo}/contents/data.json</code>.
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="gh-owner">GitHub Username / Owner</label>
+            <input type="text" id="gh-owner" placeholder="HOGDL" required />
+          </div>
+          <div class="form-group">
+            <label for="gh-repo">Repository Name</label>
+            <input type="text" id="gh-repo" placeholder="cybersec-learning-center" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="gh-branch">Target Branch</label>
+          <input type="text" id="gh-branch" placeholder="main" value="main" required />
+        </div>
+        <div class="form-group">
+          <label for="gh-token">Personal Access Token (PAT with Contents: Read &amp; Write)</label>
+          <div class="password-wrap">
+            <input type="password" id="gh-token" placeholder="ghp_... or github_pat_..." autocomplete="off" required />
+            <button type="button" id="btn-toggle-token" class="btn-inline-eye" aria-label="Toggle token visibility">Show</button>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-split">
+          <div class="footer-left-actions">
+            <button type="button" id="btn-clear-gh" class="btn btn-danger-ghost btn-sm">Clear Credentials</button>
+            <button type="button" id="btn-reset-local" class="btn btn-ghost btn-sm" title="Discard unsynced local changes and reload repo data.json">Reload Repo Data</button>
+          </div>
+          <div class="footer-right-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-github">Cancel</button>
+            <button type="submit" class="btn btn-primary-gradient">Save Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div class="modal-backdrop" id="modal-confirm" hidden>
+    <div class="modal-card modal-sm glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+      <div class="modal-header">
+        <h3 id="modal-confirm-title">Confirm Deletion</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-confirm" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-form">
+        <p id="confirm-message" class="confirm-text">Are you sure you want to delete this item?</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-confirm">Cancel</button>
+          <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
